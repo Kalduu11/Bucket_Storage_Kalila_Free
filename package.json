@@ -1,0 +1,8 @@
+{
+  "name": "ruang-arsip-bucket-storage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulasi Bucket Storage dokumen akademik - Kalila Aimeealika",
+  "scripts": { "start": "node server.js", "dev:free": "npx wrangler dev", "deploy:free": "npx wrangler deploy" },
+  "engines": { "node": ">=18" }
+}

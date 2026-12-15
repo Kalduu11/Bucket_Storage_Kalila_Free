@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4"><title>Ruang Arsip — Bucket Storage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Ruang Arsip"><span class="brand-mark">ra<span>·</span></span><span><b>ruang arsip</b><small>INSTITUTIONAL CLOUD</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Ikhtisar <span class="nav-count" id="bucketCount">05</span></button>
+    <button class="nav-item" data-view="files"><span class="nav-icon">▤</span> Semua file</button>
+    <div class="side-label bucket-label">BUCKET <button id="addBucketSide" class="plus" aria-label="Buat bucket">+</button></div>
+    <nav id="bucketNav" class="bucket-nav"></nav>
+    <div class="sidebar-bottom"><div class="secure-line"><span class="status-dot"></span> Penyimpanan aktif</div><div class="sidebar-credit">Cloud Computing · UAS 2026/2027</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b id="crumbCurrent">Ikhtisar</b></div><div class="top-actions"><div class="live"><i></i> SISTEM ONLINE</div><div class="avatar">KA</div></div></header>
+    <div class="content">
+      <section class="welcome-row"><div><div class="eyebrow">CLOUD STORAGE · AKADEMIK</div><h1 id="pageTitle">Semua tersimpan,<br><em>tertata rapi.</em></h1><p class="welcome-copy">Pusat penyimpanan dokumen akademik dalam satu ruang yang mudah dikelola.</p></div><button class="primary-btn" id="quickUpload"><span>↑</span> Unggah dokumen</button></section>
+      <section class="stats-grid" aria-label="Ringkasan penyimpanan">
+        <article class="stat-card"><div class="stat-top"><span>JUMLAH BUCKET</span><span class="stat-icon lilac">◫</span></div><div class="stat-number" id="statBuckets">—</div><div class="stat-foot">ruang penyimpanan aktif</div></article>
+        <article class="stat-card"><div class="stat-top"><span>TOTAL DOKUMEN</span><span class="stat-icon green">▤</span></div><div class="stat-number" id="statFiles">—</div><div class="stat-foot">file tersimpan di ruang kerja</div></article>
+        <article class="stat-card"><div class="stat-top"><span>KAPASITAS TERPAKAI</span><span class="stat-icon amber">◴</span></div><div class="stat-number" id="statSize">—</div><div class="stat-foot">kapasitas lokal server</div></article>
+      </section>
+      <section class="section-head"><div><div class="eyebrow">RUANG PENYIMPANAN</div><h2>Bucket institusi <span id="bucketSubcount">(05)</span></h2></div><div><button class="text-btn" id="createFolder" hidden>+ Buat folder</button><button class="text-btn" id="createBucket">+ Buat bucket</button></div></section>
+      <section id="bucketGrid" class="bucket-grid"></section>
+      <section class="section-head files-head"><div><div class="eyebrow">AKTIVITAS TERBARU</div><h2 id="fileSectionTitle">Dokumen terbaru</h2></div><div class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama dokumen…" aria-label="Cari file"><kbd>↵</kbd></div></section>
+      <section class="table-card"><div class="table-scroll"><table><thead><tr><th>NAMA DOKUMEN</th><th>LOKASI</th><th>UKURAN</th><th>DITAMBAHKAN</th><th></th></tr></thead><tbody id="fileRows"></tbody></table></div><div id="emptyFiles" class="empty-state" hidden><div class="empty-icon">⌕</div><b>Belum ada dokumen yang cocok</b><span>Coba kata kunci lain atau unggah dokumen baru.</span></div></section>
+      <footer><span>Ruang Arsip <b>·</b> Simulasi Bucket Storage</span><span>Kalila Aimeealika <b>·</b> 241011700807</span></footer>
+    </div>
+  </main>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Tutup">×</button><div class="eyebrow">RUANG ARSIP</div><h2 id="modalTitle">Buat bucket</h2><p id="modalDescription" class="modal-copy">Tambahkan ruang penyimpanan baru untuk dokumen institusi.</p><form id="bucketForm"><label>Nama bucket<input id="bucketName" required placeholder="bucket-unit-baru" pattern="bucket-[a-zA-Z0-9-]+"></label><label>Fungsi / deskripsi<input id="bucketDescription" placeholder="Dokumen unit akademik"></label><label>Folder awal <small>(pisahkan dengan koma)</small><input id="bucketFolders" placeholder="Dokumen, Arsip"></label><div class="modal-actions"><button type="button" class="secondary-btn" id="modalCancel">Batal</button><button class="primary-btn" type="submit">Buat bucket</button></div></form></section></div>
+  <input id="filePicker" type="file" accept=".pdf,.docx,.xlsx,.jpg,.jpeg" multiple hidden>
+  <div id="toast" class="toast" role="status"></div><script src="/app.js" defer></script>
+</body></html>

@@ -1,0 +1,184 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 3163 >>
+stream
+BT
+/F1 9 Tf
+48 800 Td
+12 TL
+(LAPORAN PRAKTIKUM / PROYEK UAS) Tj
+T*
+(Simulasi Bucket Storage Dokumen Akademik) Tj
+T*
+(Nama: Kalila Aimeealika) Tj
+T*
+(NIM: 241011700807) Tj
+T*
+(Program Studi: Sistem Informasi S-1) Tj
+T*
+(Mata Kuliah: Cloud Computing) Tj
+T*
+(Tahun Akademik: 2026/2027) Tj
+T*
+(1. Latar Belakang dan Tujuan) Tj
+T*
+(Dokumen akademik yang tersimpan terpisah menyulitkan pengelolaan dan pencarian. Proyek ini) Tj
+T*
+(membuat aplikasi web simulasi bucket storage untuk mengelompokkan dokumen mahasiswa, dosen,) Tj
+T*
+(materi kuliah, administrasi, dan arsip. Administrator dapat mengelola bucket dan folder,) Tj
+T*
+(mengunggah dokumen, mencari file, mengunduh file, serta menghapus file atau bucket.) Tj
+T*
+(2. Arsitektur) Tj
+T*
+(Frontend berjalan pada browser. Saat lokal, Node.js melayani API; saat deployment gratis,) Tj
+T*
+(Cloudflare Worker melayani API dan file statis. Metadata disimpan sebagai objek) Tj
+T*
+(system/metadata.json, sedangkan konten file disimpan di R2. Konfigurasi Cloudflare berada di) Tj
+T*
+(  wrangler.jsonc.) Tj
+T*
+(ALUR ARSITEKTUR) Tj
+T*
+(Browser administrator -> Cloudflare Worker API) Tj
+T*
+(Cloudflare Worker -> metadata JSON + file objects pada R2) Tj
+T*
+(3. Komponen dan Implementasi) Tj
+T*
+(Bucket dan folder) Tj
+T*
+(Saat server pertama dijalankan, aplikasi membuat bucket bucket-akademik, bucket-dosen,) Tj
+T*
+(bucket-materi, bucket-administrasi, dan bucket-arsip. Struktur folder awal disesuaikan dengan) Tj
+T*
+(fungsi setiap bucket dan dapat ditambah dari antarmuka. Penghapusan bucket menghapus) Tj
+T*
+(metadata, file, dan direktori milik bucket tersebut.) Tj
+T*
+(Unggah dan penyimpanan file) Tj
+T*
+(Endpoint unggah menerima multipart form data dan membatasi tipe file PDF, DOCX, XLSX,) Tj
+T*
+(JPG/JPEG serta ukuran 25 MB per file. Server membuat ID acak untuk nama file fisik supaya) Tj
+T*
+(nama file pengguna tidak menimpa file lain; nama asli disimpan sebagai metadata dan digunakan) Tj
+T*
+(saat unduhan. File ditempatkan pada folder yang dipilih.) Tj
+T*
+(Pencarian) Tj
+T*
+(Kolom pencarian mencocokkan kata kunci tanpa membedakan huruf besar/kecil pada nama file,) Tj
+T*
+(folder, dan bucket. Hasil menampilkan nama, lokasi, ukuran, waktu unggah, serta aksi unduh) Tj
+T*
+(dan hapus.) Tj
+T*
+(Penyimpanan cloud dan akses publik) Tj
+T*
+(Server dapat dijalankan lokal menggunakan Node.js. Untuk deployment publik gratis, Cloudflare) Tj
+T*
+(Workers menyajikan frontend/API dan R2 menyimpan file serta metadata. wrangler.jsonc) Tj
+T*
+(menghubungkan asset situs dan bucket R2. Deploy dilakukan lewat Wrangler setelah mahasiswa) Tj
+T*
+(login ke akun Cloudflare. Paket gratis memiliki kuota request dan storage; angka dan petunjuk) Tj
+T*
+(tersedia pada README.) Tj
+T*
+(4. Data Awal) Tj
+T*
+(Lima belas PDF contoh dibuat otomatis, tiga di tiap bucket. Seluruhnya fiktif, diberi label) Tj
+T*
+(contoh/ilustrasi, dan hanya dimaksudkan untuk menunjukkan struktur serta fungsi pencarian.) Tj
+T*
+(Unggahan nyata dari administrator diterima sesuai format soal.) Tj
+T*
+(5. Hasil Pengujian) Tj
+T*
+(Pengujian API lokal telah dijalankan pada 16 Desember 2026. Pemeriksaan health check) Tj
+T*
+ET BT /F1 8 Tf 500 28 Td (Halaman 1 / 2) Tj ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 1558 >>
+stream
+BT
+/F1 9 Tf
+48 800 Td
+12 TL
+(menghasilkan ok: true; daftar API menunjukkan tepat 5 bucket dan 15 PDF contoh \(3 per) Tj
+T*
+(bucket\); pencarian kata kunci Materi_Cloud menghasilkan dokumen yang sesuai; unggah, unduh,) Tj
+T*
+(dan hapus file PDF berhasil; pembuatan dan penghapusan bucket uji berhasil. Screenshot) Tj
+T*
+(aplikasi menyertai source ZIP: screenshot-dashboard.png \(dashboard dan bucket\),) Tj
+T*
+(screenshot-search.png \(hasil pencarian\), dan screenshot-upload.png \(hasil unggah file uji\).) Tj
+T*
+(Deployment cloud publik belum dijalankan karena perlu login ke akun Cloudflare mahasiswa.) Tj
+T*
+(Setelah deploy, lengkapi screenshot respons health check dari URL publik untuk pengumpulan) Tj
+T*
+(  akhir.) Tj
+T*
+(6. Cara Menjalankan dan Deploy) Tj
+T*
+(Lokal: instal Node.js versi 18 atau lebih baru, jalankan npm start, lalu buka) Tj
+T*
+(http://localhost:3000. Deploy gratis: login dengan npx wrangler login, buat R2 bucket dengan) Tj
+T*
+(npx wrangler r2 bucket create ruang-arsip-kalila, lalu jalankan npx wrangler deploy. Petunjuk) Tj
+T*
+(selengkapnya ada di README.) Tj
+T*
+(7. Kesimpulan) Tj
+T*
+(Proyek menghasilkan simulasi bucket storage berbasis web yang memenuhi alur pengelolaan) Tj
+T*
+(bucket, folder, unggah, pencarian, dan penghapusan file sesuai skenario tugas. Untuk) Tj
+T*
+(penggunaan institusi sesungguhnya, aplikasi perlu dilengkapi autentikasi, kontrol akses) Tj
+T*
+(berbasis peran, audit log, serta enkripsi dan kebijakan retensi sebelum menyimpan data) Tj
+T*
+(  pribadi.) Tj
+T*
+ET BT /F1 8 Tf 500 28 Td (Halaman 2 / 2) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000003300 00000 n 
+0000003426 00000 n 
+0000005036 00000 n 
+0000005162 00000 n 
+0000005225 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R >>
+startxref
+5274
+%%EOF
