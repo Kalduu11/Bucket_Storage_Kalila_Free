@@ -1,12 +1,20 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ruang-arsip-kalila",
-  "main": "worker.js",
-  "compatibility_date": "2026-12-16",
-  "assets": {
-    "directory": "./public/",
-    "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
-  },
-  "d1_databases": []
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ruang-arsip-kalila",
+	"main": "worker.js",
+	"compatibility_date": "2026-12-15",
+	"assets": {
+		"directory": "./public/",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "ruang-arsip-kalila",
+			"database_id": "a2030304-bcd5-4ab8-8165-dcf9d3217740"
+		}
+	]
 }
